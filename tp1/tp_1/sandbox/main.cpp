@@ -2,6 +2,7 @@
 #include <vector>
 
 int main() {
-    std::vector<Complexe> vect;
-    std::vector<Complexe*>;
+    std::vector<Complexe> vect(1);
+    //std::vector<Complexe*>;
+
 }

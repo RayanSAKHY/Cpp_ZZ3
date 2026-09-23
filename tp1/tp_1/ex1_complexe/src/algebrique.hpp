@@ -3,6 +3,8 @@
 
 #include "complexe.hpp"
 
+class Polaire;
+
 class Algebrique : public Complexe {
     private:
         double re;
@@ -10,11 +12,13 @@ class Algebrique : public Complexe {
     public:
         Algebrique(double re,double im):re(re),im(im) {};
         Algebrique():Algebrique(0,0) {};
+        Algebrique(const Polaire & p);
         void afficher(std::ostream & flux) const override;
         double getRe() const {return re;};
         double getIm() const {return im;};
         void setRe(double re) {this->re = re;};
         void setIm(double im) {this->im = im;};
+        Algebrique versAlgebrique() const override;
 };
 
 

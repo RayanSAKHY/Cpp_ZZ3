@@ -42,6 +42,8 @@
 build/
 Build/
 build-*/
+.idea/
+.vscode/
 
 # CMake generated files
 CMakeFiles/

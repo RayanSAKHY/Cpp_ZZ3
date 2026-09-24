@@ -1,5 +1,6 @@
 #include "polaire.hpp"
 #include "algebrique.hpp"
+#include <cmath>
 
 void Polaire::afficher(std::ostream & flux) const{
     flux << "(mod=" << mod <<";arg=" << arg <<")";

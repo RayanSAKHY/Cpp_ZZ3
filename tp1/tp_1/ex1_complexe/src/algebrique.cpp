@@ -1,5 +1,6 @@
 #include "algebrique.hpp"
 #include "polaire.hpp"
+#include <cmath>     
 
 void Algebrique::afficher(std::ostream & flux) const {
      flux << "(re=" << re <<";im=" << im <<")";

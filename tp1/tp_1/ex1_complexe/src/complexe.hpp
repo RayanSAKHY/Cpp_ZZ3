@@ -7,7 +7,7 @@ class Algebrique;
 class Complexe {
     public:
         virtual void afficher(std::ostream & flux) const {};
-        virtual Algebrique versAlgebrique() const = 0;
+        virtual Algebrique versAlgebrique() const = 0 ;
 };
 
 std::ostream& operator<<(std::ostream& flux, const Complexe & c);

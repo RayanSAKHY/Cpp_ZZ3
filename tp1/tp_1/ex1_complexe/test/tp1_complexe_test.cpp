@@ -223,7 +223,7 @@ TEST_CASE("TP1_Complexe::ConversionVirtuel") {
 }
 
 // #18 -------------------------------------------------------------------------
-/* TEST_CASE("TP1_Ensemble::Ajout") {
+TEST_CASE("TP1_Ensemble::Ajout") {
   Algebrique z1(12.0, 24.0);
   Polaire z2(25.0, 13.0);
   Polaire z3(z1);
@@ -239,10 +239,10 @@ TEST_CASE("TP1_Complexe::ConversionVirtuel") {
   ens.ajouter(z4);
 
   REQUIRE(ens.size() == 4u);
-} */
+}
 
 // #19 -------------------------------------------------------------------------
-/* TEST_CASE("TP1_Ensemble::Iterateurs") {
+TEST_CASE("TP1_Ensemble::Iterateurs") {
   Algebrique z1(12.0, 24.0);
   Polaire z2(25.0, 13.0);
   Polaire z3(z1);
@@ -281,7 +281,7 @@ TEST_CASE("TP1_Complexe::ConversionVirtuel") {
   REQUIRE(z7.getMod() == Catch::Approx(26.8328).epsilon(1e-3));
   REQUIRE(z8.getRe() == Catch::Approx(22.6861).epsilon(1e-3));
   REQUIRE(z8.getIm() == Catch::Approx(10.5041).epsilon(1e-3));
-} */
+}
 
 // #20-23 ----------------------------------------------------------------------
 /* double re[] = {3, 7, 13, 27};

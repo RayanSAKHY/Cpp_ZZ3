@@ -316,19 +316,19 @@ TEST_CASE("TP1_Ensemble::Moyenne") {
 }
 
 // #22 -------------------------------------------------------------------------
-/*TEST_CASE("TP1_Ensemble::MoyenneAlgebrique") {
+TEST_CASE("TP1_Ensemble::MoyenneAlgebrique") {
   Algebrique b = MoyenneAlgebrique()(ens);
 
   REQUIRE(b.getRe() == Catch::Approx((re[0] + re[1] + re[2] + re[3]) / 4));
   REQUIRE(b.getIm() == Catch::Approx((im[0] + im[1] + im[2] + im[3]) / 4));
-}*/
+}
 
 // #23 -------------------------------------------------------------------------
-/*TEST_CASE("TP1_Ensemble::MoyennePolaire") {
+TEST_CASE("TP1_Ensemble::MoyennePolaire") {
   Polaire p(Algebrique((re[0] + re[1] + re[2] + re[3]) / 4,
                        (im[0] + im[1] + im[2] + im[3]) / 4));
   Polaire b = MoyennePolaire()(ens);
 
   REQUIRE(b.getArg() == Catch::Approx(p.getArg()));
   REQUIRE(b.getMod() == Catch::Approx(p.getMod()));
-}*/
+}

@@ -3,7 +3,6 @@
 
 #include <vector>
 #include "complexe.hpp"
-#include "polaire.hpp"
 #include "algebrique.hpp"
 
 class Ensemble {

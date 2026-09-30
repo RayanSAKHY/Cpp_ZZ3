@@ -2,6 +2,7 @@
 #define CPP_ZZ3_TP_1_POLAIRE
 
 #include "complexe.hpp"
+#include "ensemble.hpp"
 
 class Algebrique;
 
@@ -21,5 +22,9 @@ class Polaire : public Complexe {
         Algebrique versAlgebrique() const override;
 };
 
+class MoyennePolaire {
+  public:
+    Polaire operator() (const Ensemble& ens);
+};
 
 #endif

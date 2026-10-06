@@ -23,6 +23,7 @@ set(sources_ex1
   ex1_complexe/src/complexe.cpp
   ex1_complexe/src/algebrique.cpp
   ex1_complexe/src/polaire.cpp
+  ex1_complexe/src/ensemble.cpp
 )
 
 # Optional: Add any new header files here

@@ -3,13 +3,16 @@
 
 #include <limits>
 #include <vector>
+#include <numbers>
 
-#include <algebrique.hpp>
-#include <ensemble.hpp>
-#include <polaire.hpp>
+#include "algebrique.hpp"
+#include "ensemble.hpp"
+#include "polaire.hpp"
+#include "moyenne.hpp"
+#include "rotation.hpp"
 
 // #0 --------------------------------------------------------------------------
-/* TEST_CASE("TP2_Polaire::setArg") {
+TEST_CASE("TP2_Polaire::setArg") {
   Polaire p;
 
 	p.setArg(std::numbers::pi);
@@ -23,10 +26,10 @@
 
 	p.setArg(1000);
   REQUIRE(p.getArg() == Catch::Approx(0.973536));
-} */
+}
 
 // #1 --------------------------------------------------------------------------
-/* TEST_CASE("TP2_Ensemble::Ajout") {
+TEST_CASE("TP2_Ensemble::Ajout") {
   Ensemble<Algebrique> ens;
 
   REQUIRE(ens.size() == 0u);
@@ -37,10 +40,10 @@
   ens.ajouter(Algebrique(34.0, 56.0));
 
   REQUIRE(ens.size() == 4u);
-} */
+}
 
 // #2 --------------------------------------------------------------------------
-/* TEST_CASE("TP2_Ensemble::Iterateurs") {
+TEST_CASE("TP2_Ensemble::Iterateurs") {
   Polaire p1(12.0, 34.0);
   Polaire p2(56.0, 78.0);
   Polaire p3(90.0, 12.0);
@@ -68,10 +71,10 @@
   REQUIRE(t[2].getArg() == Catch::Approx(p3.getArg()));
   REQUIRE(t[3].getMod() == Catch::Approx(p4.getMod()));
   REQUIRE(t[3].getArg() == Catch::Approx(p4.getArg()));
-} */
+}
 
 // #3 --------------------------------------------------------------------------
-/* TEST_CASE("TP2_Algebrique::operator+") {
+TEST_CASE("TP2_Algebrique::operator+") {
   Algebrique a(3.0, 4.0);
   Algebrique b(7.0, 8.0);
 
@@ -79,10 +82,10 @@
 
   REQUIRE(r.getRe() == Catch::Approx(3.0 + 7.0));
   REQUIRE(r.getIm() == Catch::Approx(4.0 + 8.0));
-} */
+}
 
 // #4 --------------------------------------------------------------------------
-/* TEST_CASE("TP2_Algebrique::operator-") {
+TEST_CASE("TP2_Algebrique::operator-") {
   Algebrique a(3.0, 4.0);
   Algebrique b(7.0, 8.0);
 
@@ -90,10 +93,10 @@
 
   REQUIRE(r.getRe() == Catch::Approx(3.0 - 7.0));
   REQUIRE(r.getIm() == Catch::Approx(4.0 - 8.0));
-} */
+}
 
 // #5 --------------------------------------------------------------------------
-/* TEST_CASE("TP2_Algebrique::operator*") {
+TEST_CASE("TP2_Algebrique::operator*") {
   Algebrique a(3.0, 4.0);
   Algebrique b(7.0, 8.0);
 
@@ -101,20 +104,20 @@
 
   REQUIRE(r.getRe() == Catch::Approx(3.0 * 7.0 - 4.0 * 8.0));
   REQUIRE(r.getIm() == Catch::Approx(3.0 * 8.0 + 7.0 * 4.0));
-} */
+}
 
 // #6 --------------------------------------------------------------------------
-/* TEST_CASE("TP2_Algebrique::operator/") {
+TEST_CASE("TP2_Algebrique::operator/") {
   Algebrique a(3.0, 4.0);
 
   Algebrique r = a / 2.5;
 
   REQUIRE(r.getRe() == Catch::Approx(3.0 / 2.5));
   REQUIRE(r.getIm() == Catch::Approx(4.0 / 2.5));
-} */
+}
 
 // #7 --------------------------------------------------------------------------
-/* TEST_CASE("TP2_Ensemble::Moyenne_Algebrique") {
+TEST_CASE("TP2_Ensemble::Moyenne_Algebrique") {
   Ensemble<Algebrique> ens;
 
   Algebrique b0 = moyenne(ens);
@@ -134,10 +137,10 @@
   Algebrique b = moyenne(ens);
   REQUIRE(b.getRe() == Catch::Approx((3.0 + 7.0 + 13.0 + 27.0) / 4.0));
   REQUIRE(b.getIm() == Catch::Approx((4.0 + 8.0 + 16.0 + 32.0) / 4.0));
-} */
+}
 
 // #8 --------------------------------------------------------------------------
-/* TEST_CASE("TP2_Ensemble::Moyenne_Polaire") {
+TEST_CASE("TP2_Ensemble::Moyenne_Polaire") {
   Polaire p1(12.0, 34.0);
   Polaire p2(56.0, 78.0);
   Polaire p3(90.0, 12.0);
@@ -161,10 +164,10 @@
   Polaire b = moyenne(ens);
   REQUIRE(b.getMod() == Catch::Approx(attendu.getMod()));
   REQUIRE(b.getArg() == Catch::Approx(attendu.getArg()));
-} */
+}
 
 // #9 --------------------------------------------------------------------------
-/* TEST_CASE("TP2_Ensemble::MoyenneGenerique_Ensemble") {
+TEST_CASE("TP2_Ensemble::MoyenneGenerique_Ensemble") {
   Ensemble<Algebrique> ens;
 
   ens.ajouter(Algebrique(3.0, 4.0));
@@ -175,10 +178,10 @@
   Algebrique b = moyenne_generique(ens);
   REQUIRE(b.getRe() == Catch::Approx((3.0 + 7.0 + 13.0 + 27.0) / 4.0));
   REQUIRE(b.getIm() == Catch::Approx((4.0 + 8.0 + 16.0 + 32.0) / 4.0));
-} */
+}
 
 // #10 -------------------------------------------------------------------------
-/* TEST_CASE("TP2_Ensemble::MoyenneGenerique_VecteurAlgebrique") {
+TEST_CASE("TP2_Ensemble::MoyenneGenerique_VecteurAlgebrique") {
   std::vector<Algebrique> v;
 
   Algebrique b0 = moyenne_generique(v);
@@ -193,10 +196,10 @@
   Algebrique b = moyenne_generique(v);
   REQUIRE(b.getRe() == Catch::Approx((3.0 + 7.0 + 13.0 + 27.0) / 4.0));
   REQUIRE(b.getIm() == Catch::Approx((4.0 + 8.0 + 16.0 + 32.0) / 4.0));
-} */
+}
 
 // #11 -------------------------------------------------------------------------
-/* TEST_CASE("TP2_Ensemble::MoyenneGenerique_VecteurPolaire") {
+TEST_CASE("TP2_Ensemble::MoyenneGenerique_VecteurPolaire") {
   Polaire p1(12.0, 34.0);
   Polaire p2(56.0, 78.0);
   Polaire p3(90.0, 12.0);
@@ -215,10 +218,10 @@
   Polaire b = moyenne_generique(v);
   REQUIRE(b.getMod() == Catch::Approx(attendu.getMod()));
   REQUIRE(b.getArg() == Catch::Approx(attendu.getArg()));
-} */
+}
 
 // #12 -------------------------------------------------------------------------
-/* TEST_CASE("TP2_Ensemble::Rotate_Polaire") {
+TEST_CASE("TP2_Ensemble::Rotate_Polaire") {
   Ensemble<Polaire> ens;
 
   ens.ajouter(Polaire(3.0, 4.0));
@@ -247,10 +250,10 @@
 
 	REQUIRE((*it).getMod() == Catch::Approx(7.0));
 	REQUIRE((*it).getArg() == Catch::Approx(0.931416));
-} */
+}
 
 // #13 -------------------------------------------------------------------------
-/* TEST_CASE("TP2_Ensemble::Rotate_Algebrique") {
+TEST_CASE("TP2_Ensemble::Rotate_Algebrique") {
   Ensemble<Algebrique> ens;
 
   ens.ajouter(Algebrique(3.0, 4.0));
@@ -279,7 +282,7 @@
 
 	REQUIRE((*it).getRe() == Catch::Approx(10.6066));
 	REQUIRE((*it).getIm() == Catch::Approx(0.7071));
-} */
+}
 
 // #14 -------------------------------------------------------------------------
 /* TEST_CASE("TP2_Ensemble::RotatePivot") {

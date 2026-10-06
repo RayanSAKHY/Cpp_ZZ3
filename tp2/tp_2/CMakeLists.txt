@@ -24,6 +24,7 @@ set(sources_ex1
   ex1_complexe/src/algebrique.cpp
   ex1_complexe/src/polaire.cpp
   ex1_complexe/src/ensemble.cpp
+  ex1_complexe/src/rotation.cpp
 )
 
 # Optional: Add any new header files here
@@ -32,6 +33,8 @@ set(headers_ex1
   ex1_complexe/src/algebrique.hpp
   ex1_complexe/src/polaire.hpp
   ex1_complexe/src/ensemble.hpp
+  ex1_complexe/src/moyenne.hpp
+  ex1_complexe/src/rotation.hpp
 )
 #----------------------------------------
 

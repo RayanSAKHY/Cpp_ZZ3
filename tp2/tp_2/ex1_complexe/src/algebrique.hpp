@@ -3,8 +3,6 @@
 
 #include "complexe.hpp"
 
-class Ensemble;
-
 class Polaire;
 
 class Algebrique : public Complexe {
@@ -23,9 +21,9 @@ class Algebrique : public Complexe {
         Algebrique versAlgebrique() const override;
 };
 
-class MoyenneAlgebrique {
-  public:
-    Algebrique operator() (const Ensemble& ens);
-};
 
+Algebrique operator-(const Algebrique & a,const Algebrique & b);
+Algebrique operator/(const Algebrique & a,double b);
+Algebrique operator+(const Algebrique & a,const Algebrique & b);
+Algebrique operator*(const Algebrique & a,const Algebrique & b);
 #endif

@@ -2,6 +2,7 @@
 #include "algebrique.hpp"
 #include "ensemble.hpp"
 #include <cmath>
+#include <numbers>
 
 void Polaire::afficher(std::ostream & flux) const{
     flux << "(mod=" << mod <<";arg=" << arg <<")";
@@ -17,6 +18,10 @@ Algebrique Polaire::versAlgebrique() const {
     return Algebrique(mod * std::cos(arg),mod * std::sin(arg));
 }
 
-Polaire MoyennePolaire::operator() (const Ensemble& ens) {
-    return Polaire(moyenne(ens));
+void Polaire::setArg(double arg) {
+    this->arg = std::remainder(arg,std::numbers::pi*2);
+}
+
+void Polaire::setMod(double mod) {
+    this->mod = mod;
 }

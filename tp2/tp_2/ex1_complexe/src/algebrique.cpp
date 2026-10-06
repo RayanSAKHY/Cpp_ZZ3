@@ -1,7 +1,6 @@
 #include "algebrique.hpp"
 #include "polaire.hpp"
 #include <cmath>
-#include "ensemble.hpp"
 
 void Algebrique::afficher(std::ostream & flux) const {
      flux << "(re=" << re <<";im=" << im <<")";
@@ -16,6 +15,21 @@ Algebrique Algebrique::versAlgebrique() const {
     return Algebrique(this->re,this->im);
 }
 
-Algebrique MoyenneAlgebrique::operator() (const Ensemble& ens) {
-    return moyenne(ens);
+
+Algebrique operator+ (const Algebrique & a,const Algebrique & b) {
+    return Algebrique(a.getRe() +b.getRe(),a.getIm() +b.getIm());
+}
+
+Algebrique operator- (const Algebrique & a,const Algebrique & b) {
+    return Algebrique(a.getRe() -b.getRe(),a.getIm() -b.getIm());
+}
+
+Algebrique operator/ (const Algebrique & a,double b) {
+    return Algebrique(a.getRe() /b,a.getIm() /b);
+}
+
+Algebrique operator* (const Algebrique & a,const Algebrique & b) {
+    double re = a.getRe()*b.getRe() - a.getIm()*b.getIm();
+    double im = a.getRe()*b.getIm() + a.getIm()*b.getRe();
+    return Algebrique(re,im);
 }

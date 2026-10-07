@@ -28,4 +28,6 @@ class MoyenneAlgebrique {
     Algebrique operator() (const Ensemble& ens);
 };
 
+Algebrique operator+(const Algebrique & a,const Algebrique & b);
+Algebrique operator*(const Algebrique & a,const Algebrique & b);
 #endif

@@ -19,3 +19,13 @@ Algebrique Algebrique::versAlgebrique() const {
 Algebrique MoyenneAlgebrique::operator() (const Ensemble& ens) {
     return moyenne(ens);
 }
+
+Algebrique operator* (const Algebrique & a,const Algebrique & b) {
+    double re = a.getRe()*b.getRe() - a.getIm()*b.getIm();
+    double im = a.getRe()*b.getIm() + a.getIm()*b.getRe();
+    return Algebrique(re,im);
+}
+
+Algebrique operator+ (const Algebrique & a,const Algebrique & b) {
+    return Algebrique(a.getRe() +b.getRe(),a.getIm() +b.getIm());
+}

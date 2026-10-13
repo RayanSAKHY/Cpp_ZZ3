@@ -12,7 +12,7 @@ Algebrique::Algebrique(const Polaire & p) : re(p.getMod() * std::cos(p.getArg())
 }
 
 Algebrique Algebrique::versAlgebrique() const {
-    return Algebrique(this->re,this->im);
+    return (*this);
 }
 
 
@@ -32,4 +32,10 @@ Algebrique operator* (const Algebrique & a,const Algebrique & b) {
     double re = a.getRe()*b.getRe() - a.getIm()*b.getIm();
     double im = a.getRe()*b.getIm() + a.getIm()*b.getRe();
     return Algebrique(re,im);
+}
+
+Polaire Algebrique::versPolaire() const {
+    double mod = std::sqrt(re*re + im*im);
+    double arg = std::atan2(im,re);
+    return Polaire(mod,arg);
 }

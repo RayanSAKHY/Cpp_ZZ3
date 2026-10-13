@@ -3,15 +3,15 @@
 
 void rotate(Ensemble<Polaire>& ens, double theta) {
     for (auto it = ens.begin();it != ens.end();it++) {
-        Polaire p = (*it);
-        p.setArg(p.getArg()+theta);
+        (*it).setArg((*it).getArg()+theta);
     }
 }
 
 void rotate(Ensemble<Algebrique>& ens,double theta) {
     for (auto it = ens.begin();it != ens.end();it++) {
-        Algebrique a = (*it);
-        a.setRe(std::cos(theta)+a.getRe());
-        a.setIm(std::sin(theta)+a.getIm());
+        double re = std::cos(theta)*(*it).getRe()-(*it).getIm()*std::sin(theta);
+        double im = std::sin(theta)*(*it).getRe()+(*it).getIm()*std::cos(theta);
+        (*it).setRe(re);
+        (*it).setIm(im);
     }
 }

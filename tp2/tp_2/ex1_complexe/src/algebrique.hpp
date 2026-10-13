@@ -19,6 +19,7 @@ class Algebrique : public Complexe {
         void setRe(double re) {this->re = re;};
         void setIm(double im) {this->im = im;};
         Algebrique versAlgebrique() const override;
+        Polaire versPolaire() const override;
 };
 
 

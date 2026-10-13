@@ -285,7 +285,7 @@ TEST_CASE("TP2_Ensemble::Rotate_Algebrique") {
 }
 
 // #14 -------------------------------------------------------------------------
-/* TEST_CASE("TP2_Ensemble::RotatePivot") {
+TEST_CASE("TP2_Ensemble::RotatePivot") {
   Ensemble<Polaire> ens;
 
   ens.ajouter(Polaire(3.0, 4.0));
@@ -316,10 +316,10 @@ TEST_CASE("TP2_Ensemble::Rotate_Algebrique") {
 
 	REQUIRE((*it).getMod() == Catch::Approx(8.081897));
 	REQUIRE((*it).getArg() == Catch::Approx(1.732033));
-} */
+}
 
 // #15 -------------------------------------------------------------------------
-/* TEST_CASE("TP2_Ensemble::RotatePivot_Algebrique") {
+TEST_CASE("TP2_Ensemble::RotatePivot_Algebrique") {
   Ensemble<Algebrique> ens;
 
   ens.ajouter(Algebrique(3.0, 4.0));
@@ -350,10 +350,10 @@ TEST_CASE("TP2_Ensemble::Rotate_Algebrique") {
 
 	REQUIRE((*it).getRe() == Catch::Approx(-5.520548));
 	REQUIRE((*it).getIm() == Catch::Approx(-2.023667));
-} */
+}
 
 // #16 -------------------------------------------------------------------------
-/* TEST_CASE("TP2_Ensemble::RotatePivot_Algebrique_Spe") {
+TEST_CASE("TP2_Ensemble::RotatePivot_Algebrique_Spe") {
   Ensemble<Algebrique> ens;
 
 	double inf = std::numeric_limits<double>::infinity();
@@ -370,4 +370,4 @@ TEST_CASE("TP2_Ensemble::Rotate_Algebrique") {
 	// de ce type, contrairement à une implémentation n'utilisant que la
 	// classe Algebrique
 	REQUIRE(std::isnan(a.getRe()));
-} */
+}

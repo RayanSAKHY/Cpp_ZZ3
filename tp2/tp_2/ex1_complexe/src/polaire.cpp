@@ -1,6 +1,5 @@
 #include "polaire.hpp"
 #include "algebrique.hpp"
-#include "ensemble.hpp"
 #include <cmath>
 #include <numbers>
 
@@ -24,4 +23,22 @@ void Polaire::setArg(double arg) {
 
 void Polaire::setMod(double mod) {
     this->mod = mod;
+}
+
+Polaire Polaire::versPolaire() const {
+    return (*this);
+}
+
+Polaire operator-(const Polaire & a,const Polaire & b) {
+    Algebrique a1 = a.versAlgebrique();
+    Algebrique b1 = b.versAlgebrique();
+    a1 = a1-b1;
+    return a1.versPolaire();
+}
+
+Polaire operator+(const Polaire & a,const Polaire & b) {
+    Algebrique a1 = a.versAlgebrique();
+    Algebrique b1 = b.versAlgebrique();
+    a1 = a1+b1;
+    return a1.versPolaire();
 }

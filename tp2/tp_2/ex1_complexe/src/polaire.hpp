@@ -19,6 +19,10 @@ class Polaire : public Complexe {
         void setMod(double mod);
         void setArg(double arg);
         Algebrique versAlgebrique() const override;
+        Polaire versPolaire() const override;
 };
+
+Polaire operator-(const Polaire & a,const Polaire & b);
+Polaire operator+(const Polaire & a,const Polaire & b);
 
 #endif

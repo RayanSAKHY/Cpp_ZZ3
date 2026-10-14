@@ -20,11 +20,12 @@ endif()
 #----------------------------------------
 # Mandatory: Add any new source files here
 set(sources
+    src/chaine.cpp
 )
 
 # Optional: Add any new header files here
 set(headers
-  # src/chaine.hpp
+  src/chaine.hpp
   # src/cosinus.hpp
   src/demangle.hpp
   # src/exception.hpp

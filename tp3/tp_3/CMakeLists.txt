@@ -30,7 +30,7 @@ set(headers
   src/demangle.hpp
   # src/exception.hpp
   # src/exponentielle.hpp
-  # src/factorielle.hpp
+  src/factorielle.hpp
   # src/puissance.hpp
 )
 #----------------------------------------

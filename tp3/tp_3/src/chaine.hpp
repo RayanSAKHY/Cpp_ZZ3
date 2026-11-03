@@ -30,6 +30,7 @@ class ExceptionChaine : public std::exception {
         std::string name;
     public:
         ExceptionChaine(std::string name);
+        ~ExceptionChaine() = default;
         const char* what() const noexcept override;
 
 };

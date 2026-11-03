@@ -8,6 +8,7 @@
 #include <demangle.hpp>
 
 #include "chaine.hpp"
+#include "factorielle.hpp"
 // #include <cosinus.hpp>
 // #include <exponentielle.hpp>
 

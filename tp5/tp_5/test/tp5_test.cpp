@@ -2,32 +2,36 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
-// #include <histogramme.hpp>
+//#include <histogramme.hpp>
 // #include <comparateur.hpp>
+#include "classe.hpp"
+#include "echantillon.hpp"
+#include "valeur.hpp"
+#include "histogramme.hpp"
 
-// using Histo = Histogramme; // A utiliser pour les tests 12-13
-// using Histo = Histogramme<>; // A utiliser a partir du test 14
+//using Histo = Histogramme; // A utiliser pour les tests 12-13
+using Histo = Histogramme<>; // A utiliser a partir du test 14
 
 // Tests //-----------------------------------------------------------------------------------------
 
 //------------------------------------------------------------------------------------------------ 1
-/* TEST_CASE ( "TP5_Valeur::Constructeur" ) {
+TEST_CASE ( "TP5_Valeur::Constructeur" ) {
  const double a = 12.0;
 
  Valeur v(a);
 
  REQUIRE ( v.getNombre() == Catch::Approx(a) );
-} */
+}
 
 //------------------------------------------------------------------------------------------------ 2
-/* TEST_CASE ( "TP5_Valeur::ConstructeurDefaut" ) {
+TEST_CASE ( "TP5_Valeur::ConstructeurDefaut" ) {
  Valeur v;
 
  REQUIRE ( v.getNombre() == Catch::Approx(0.0) );
-} */
+}
 
 //------------------------------------------------------------------------------------------------ 3
-/* TEST_CASE ( "TP5_Valeur::Accesseurs" ) {
+TEST_CASE ( "TP5_Valeur::Accesseurs" ) {
  const double a = 12.0;
 
  Valeur v(13.0);
@@ -35,24 +39,24 @@
  v.setNombre(a);
 
  REQUIRE ( v.getNombre() == Catch::Approx(a) );
-} */
+}
 
 //------------------------------------------------------------------------------------------------ 4
-/* TEST_CASE ( "TP5_Valeur::AccesseursConstants" ) {
+TEST_CASE ( "TP5_Valeur::AccesseursConstants" ) {
  const Valeur v;
 
  REQUIRE ( v.getNombre() == Catch::Approx(0.0) );
-} */
+}
 
 //------------------------------------------------------------------------------------------------ 5
-/* TEST_CASE ( "TP5_Echantillon::Constructeur" ) {
+TEST_CASE ( "TP5_Echantillon::Constructeur" ) {
  Echantillon e;
 
  REQUIRE ( e.getTaille() == 0u );
-} */
+}
 
 //------------------------------------------------------------------------------------------------ 6
-/* TEST_CASE ( "TP5_Echantillon::Ajout" ) {
+TEST_CASE ( "TP5_Echantillon::Ajout" ) {
  Echantillon e;
 
  double v[] = { 5.0, 10.0, 15.0, 20.0 };
@@ -60,10 +64,10 @@
  for (unsigned i = 0; i<4; ++i) e.ajouter(v[i]);
 
  REQUIRE ( e.getTaille() == 4u );
-} */
+}
 
 //------------------------------------------------------------------------------------------------ 7
-/* TEST_CASE ( "TP5_Echantillon::MinMax" ) {
+TEST_CASE ( "TP5_Echantillon::MinMax" ) {
  Echantillon e;
 
  double v[] = { 5.0, 10.0, 15.0, 20.0 };
@@ -78,10 +82,10 @@
 
  REQUIRE ( e.getMinimum().getNombre() == Catch::Approx(min) );
  REQUIRE ( e.getMaximum().getNombre() == Catch::Approx(max) );
-} */
+}
 
 //------------------------------------------------------------------------------------------------ 8
-/* TEST_CASE ( "TP5_Echantillon::MinMaxException" ) {
+TEST_CASE ( "TP5_Echantillon::MinMaxException" ) {
  Echantillon e;
 
  int error = 0;
@@ -101,10 +105,10 @@
  catch (...) { error=1; }
 
  REQUIRE ( error == 2 );
-} */
+}
 
 //------------------------------------------------------------------------------------------------ 9
-/* TEST_CASE ( "TP5_Echantillon::Indice" ) {
+TEST_CASE ( "TP5_Echantillon::Indice" ) {
  Echantillon e;
 
  double v[] = { 5.0, 10.0, 15.0, 20.0 };
@@ -128,10 +132,10 @@
  catch (...) { error=1; }
 
  REQUIRE ( error == 2 );
-} */
+}
 
 //----------------------------------------------------------------------------------------------- 10
-/* TEST_CASE ( "TP5_Classe::Constructeur" ) {
+TEST_CASE ( "TP5_Classe::Constructeur" ) {
  const double a = 12.0;
  const double b = 24.0;
 
@@ -140,10 +144,10 @@
  REQUIRE ( c.getBorneInf() == Catch::Approx(a) );
  REQUIRE ( c.getBorneSup() == Catch::Approx(b) );
  REQUIRE ( c.getQuantite() == 0u );
-} */
+}
 
 //----------------------------------------------------------------------------------------------- 11
-/* TEST_CASE ( "TP5_Classe::Accesseurs" ) {
+TEST_CASE ( "TP5_Classe::Accesseurs" ) {
  const double   a = 12.0;
  const double   b = 24.0;
  const unsigned n = 7;
@@ -161,10 +165,10 @@
  c.ajouter();
 
  REQUIRE ( c.getQuantite() == n+1 );
-} */
+}
 
 //----------------------------------------------------------------------------------------------- 12
-/* TEST_CASE ( "TP5_Histogramme::Constructeur" ) {
+TEST_CASE ( "TP5_Histogramme::Constructeur" ) {
  Histo h(5.0,15.0,5);
 
  double bornesInf[] = { 5.0, 7.0,  9.0, 11.0, 13.0 };
@@ -182,10 +186,10 @@
   REQUIRE ( c.getQuantite() == 0u );
   ++i;
  }
-} */
+}
 
 //----------------------------------------------------------------------------------------------- 13
-/* TEST_CASE ( "TP5_Histogramme::Echantillon" ) {
+TEST_CASE ( "TP5_Histogramme::Echantillon" ) {
  double v[] = { 7.0, 9.0, 8.0, 5.0, 10.0, 14.0, 13.0, 6.0, 5.5, 13.5 };
  double n[] = { 3, 2, 2, 0, 3 };
 
@@ -204,10 +208,10 @@
  for (const Classe & c : h.getClasses()) {
   REQUIRE ( c.getQuantite() == Catch::Approx(n[i++]) );
  }
-} */
+}
 
 //----------------------------------------------------------------------------------------------- 14
-/* TEST_CASE ( "TP5_Histogramme::Generique" ) {
+TEST_CASE ( "TP5_Histogramme::Generique" ) {
  using histo_t = Histogramme<>;
 
  histo_t h(5.0,15.0,5);
@@ -225,10 +229,10 @@
   REQUIRE ( c.getQuantite() == 0u );
   ++i;
  }
-} */
+}
 
 //----------------------------------------------------------------------------------------------- 15
-/* TEST_CASE ( "TP5_Histogramme::FoncteurGreater" ) {
+TEST_CASE ( "TP5_Histogramme::FoncteurGreater" ) {
  using histo_t = Histogramme<std::greater<Classe>>;
 
  histo_t h(5.0,15.0,5);
@@ -246,10 +250,10 @@
   REQUIRE ( c.getBorneSup() == Catch::Approx(bornesSup[i]) );
   REQUIRE ( c.getQuantite() == 0u );
  }
-} */
+}
 
 //----------------------------------------------------------------------------------------------- 16
-/* TEST_CASE ( "TP5_Histogramme::ComparateurQuantite" ) {
+TEST_CASE ( "TP5_Histogramme::ComparateurQuantite" ) {
  using histo_t = Histogramme<ComparateurQuantite>;
 
  double v[] = { 7.0, 9.0, 8.0, 5.0, 10.0, 14.0, 13.0, 6.0, 5.5, 13.5 };
@@ -272,10 +276,10 @@
   REQUIRE ( c.getQuantite() == quantites[i] );
   ++i;
  }
-} */
+}
 
 //------------------------------------------------------------------------------------------------17
-/* TEST_CASE ( "TP5_Histogramme::Conversion" ) {
+TEST_CASE ( "TP5_Histogramme::Conversion" ) {
  using histo1_t = Histogramme<std::greater<Classe>>;
  using histo2_t = Histogramme<ComparateurQuantite>;
 
@@ -302,10 +306,10 @@
   REQUIRE ( c.getQuantite() == quantites[i] );
   ++i;
  }
-} */
+}
 
 //----------------------------------------------------------------------------------------------- 18
-/* TEST_CASE ( "TP5_Valeurs::Association" ) {
+TEST_CASE ( "TP5_Valeurs::Association" ) {
  using histo_t = Histogramme<>;
 
  double v[] = { 7.0, 9.0, 8.0, 5.0, 10.0, 14.0, 13.0, 6.0, 5.5, 13.5 };
@@ -331,10 +335,10 @@
   REQUIRE ( p.second.getNombre() == Catch::Approx(nombres[i]) );
   ++i;
  }
-} */
+}
 
 //----------------------------------------------------------------------------------------------- 19
-/* TEST_CASE ( "TP5_Valeurs::Intervalle" ) {
+TEST_CASE ( "TP5_Valeurs::Intervalle" ) {
  using histo_t = Histogramme<>;
 
  double v[] = { 7.0, 9.0, 8.0, 5.0, 10.0, 14.0, 13.0, 6.0, 5.5, 13.5 };
@@ -369,6 +373,6 @@
 
   ++i;
  }
-} */
+}
 
 // Fin //-------------------------------------------------------------------------------------------

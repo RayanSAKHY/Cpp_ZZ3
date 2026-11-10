@@ -12,9 +12,11 @@ void Ressource::consommer(int qt) {
 }
 
 void Consommateur::puiser() {
-    ressource->consommer(besoin);
-    if (ressource->getStock() == 0) {
-        ressource.reset();
+    if (ressource) {
+        ressource->consommer(besoin);
+        if (ressource->getStock() == 0) {
+            ressource.reset();
+        }
     }
 }
 

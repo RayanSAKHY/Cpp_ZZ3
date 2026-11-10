@@ -14,20 +14,23 @@ endif()
 project(tp_5 LANGUAGES CXX)
 
 if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wshadow -fsanitize=address,undefined")
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wshadow -g -fsanitize=address,undefined")
 endif()
 
 #----------------------------------------
 # Mandatory: Add any new source files here
 set(sources
+    src/valeur.cpp
+    src/echantillon.cpp
+    src/histogramme.cpp
 )
 
 # Optional: Add any new header files here
 set(headers
-	# src/classe.hpp
+	src/classe.hpp
 	# src/comparateur.hpp
-	# src/echantillon.hpp
-	# src/histogramme.hpp
+	src/echantillon.hpp
+	src/histogramme.hpp
 	src/valeur.hpp
 )
 #----------------------------------------
